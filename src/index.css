@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100/50 dark:bg-slate-950/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/80 dark:bg-slate-800/80 rounded-full hover:bg-violet-500 dark:hover:bg-violet-400 transition-colors;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-glass border border-slate-200/50 dark:border-slate-800/40 rounded-xl shadow-glass;
+}
+
+.glass-panel-heavy {
+  @apply bg-white/90 dark:bg-slate-950/80 backdrop-blur-glass-lg border border-slate-200/80 dark:border-slate-700/30 rounded-2xl shadow-glass-lg;
+}
+
+.glow-card {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(6, 182, 212, 0.4));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+  @apply dark:bg-slate-800;
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Laser scan animation */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280px);
+    opacity: 0;
+  }
+}
+
+.scanning-beam {
+  animation: scan 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Gradients */
+.text-gradient-primary {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-indigo-500 dark:from-violet-400 dark:to-cyan-400;
+}
+
+/* Semantic Theme Utilities */
+.bg-theme-main {
+  @apply bg-slate-50 dark:bg-slate-950;
+}
+.text-theme-main {
+  @apply text-slate-900 dark:text-slate-100;
+}
+.text-theme-muted {
+  @apply text-slate-500 dark:text-slate-400;
+}
+.border-theme-main {
+  @apply border-slate-200 dark:border-slate-800/80;
+}
+.bg-theme-panel {
+  @apply bg-white dark:bg-slate-900;
+}
+.bg-theme-panel-translucent {
+  @apply bg-white/95 dark:bg-slate-900/80;
+}
+.bg-theme-card {
+  @apply bg-slate-100/60 dark:bg-slate-900/40;
+}
+.bg-theme-card-sub {
+  @apply bg-slate-200/30 dark:bg-slate-950/40;
+}
+.bg-theme-input {
+  @apply bg-white dark:bg-slate-950;
+}
+.bg-theme-tab-active {
+  @apply bg-violet-600/10 dark:bg-violet-600/20;
+}
+.border-theme-tab-active {
+  @apply border-violet-500/20 dark:border-violet-500/30;
+}
+.hover-bg-theme-card {
+  @apply hover:bg-slate-200/50 dark:hover:bg-slate-900/60;
+}
+.border-theme-card-hover {
+  @apply hover:border-slate-300 dark:hover:border-slate-800;
+}
+.bg-theme-badge {
+  @apply bg-slate-200/70 dark:bg-slate-950;
+}
+
+/* Custom Scrollbar for Tabs Navigation */
+.tabs-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.tabs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tabs-scroll::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full;
+  transition: background-color 0.2s;
+}
+.tabs-scroll:hover::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700;
+}
